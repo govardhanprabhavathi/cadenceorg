@@ -4,8 +4,6 @@ export interface PricingPlan {
   price: [number, number]
   note: [string, string]
   features: string[]
-  action: string
-  opens?: 'signin' | 'upgrade'
   pro?: boolean
 }
 
@@ -22,7 +20,6 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Saved in your browser',
       '720p MP4 renders, 10 a month',
     ],
-    action: 'Launch cadence',
   },
   {
     name: 'Starter',
@@ -35,8 +32,6 @@ export const PRICING_PLANS: PricingPlan[] = [
       '1 GB asset storage',
       '720p MP4 renders, 10 a month',
     ],
-    action: 'Create free account',
-    opens: 'signin',
   },
   {
     name: 'Studio Pro',
@@ -49,8 +44,6 @@ export const PRICING_PLANS: PricingPlan[] = [
       'Up to 4K, MP4 and WebM',
       'AI agent bridge (MCP)',
     ],
-    action: 'Go Studio Pro',
-    opens: 'upgrade',
     pro: true,
   },
 ]

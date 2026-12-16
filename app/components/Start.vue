@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const MARQUEE_WORD = 'flows'
 
-const { appUrl } = useRuntimeConfig().public
 const track = ref<HTMLElement | null>(null)
 
 useMarqueePause(track)
@@ -28,11 +27,6 @@ useMarqueePause(track)
           </span>
         </h2>
         <p class="start__text">No onboarding maze. Zero installs. Just an open 3D stage.</p>
-      </div>
-
-      <div class="start__actions">
-        <AppButton size="l" :to="appUrl">Launch studio</AppButton>
-        <AppButton kind="secondary" size="l" :to="appUrl">Browse scenes</AppButton>
       </div>
     </div>
   </section>
@@ -144,19 +138,5 @@ useMarqueePause(track)
   color: var(--fg);
   text-align: center;
   margin: 0;
-}
-
-.start__actions {
-  pointer-events: auto;
-  grid-auto-columns: 1fr;
-  grid-auto-flow: column;
-  gap: 0.75rem;
-  display: grid;
-}
-
-@media (width <= 460px) {
-  .start__actions {
-    grid-auto-flow: row;
-  }
 }
 </style>

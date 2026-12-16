@@ -404,10 +404,6 @@ html.lenis, html.lenis body {
   transition-duration: 1ms;
 }
 
-html.lenis.lenis-stopped.is-opening {
-  overflow: visible;
-}
-
 html.has-ruler {
   scrollbar-width: none;
   -ms-overflow-style: none;

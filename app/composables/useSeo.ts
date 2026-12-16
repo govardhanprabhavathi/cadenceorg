@@ -4,7 +4,6 @@ import type { LegalDoc } from '~/data/legal'
 const SITE = {
   url: 'https://cadence.io',
   name: 'cadence',
-  app: 'https://app.cadence.io',
   email: 'hello@cadence.io',
   language: 'en',
 }
@@ -112,7 +111,7 @@ function webAppNode() {
     '@type': 'WebApplication',
     '@id': APP_ID,
     name: SITE.name,
-    url: SITE.app,
+    url: absoluteUrl('/'),
     description: HOME_META.description,
     applicationCategory: 'MultimediaApplication',
     operatingSystem: 'Any (web browser)',

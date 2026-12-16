@@ -5,7 +5,6 @@ const props = defineProps<{
   status: number
 }>()
 
-const { appUrl } = useRuntimeConfig().public
 const isNotFound = computed(() => props.status === 404)
 const stopTime = computed(() => statusToFilmTime(props.status))
 const parts = computed(() => {
@@ -27,14 +26,10 @@ const parts = computed(() => {
           at <span class="not-found__quiet">{{ parts.quiet }}</span>{{ parts.loud }}
         </h1>
         <p class="not-found__text">
-          {{ isNotFound ? 'This route isn’t in the sequence.' : 'Playback paused unexpectedly.' }} Return to the home stage,<br
-            class="not-found__break"
-          >
-          or build a scene of your own.
+          {{ isNotFound ? 'This route isn’t in the sequence.' : 'Playback paused unexpectedly.' }} Return to the home stage.
         </p>
         <div class="not-found__actions">
           <AppButton size="l" to="/">Back to home</AppButton>
-          <AppButton kind="secondary" size="l" :to="appUrl">Launch studio</AppButton>
         </div>
       </div>
       <NotFoundFilm class="not-found__film" :stop="stopTime" :label="String(status)" />

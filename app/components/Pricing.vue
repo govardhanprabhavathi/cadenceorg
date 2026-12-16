@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { usePreferredReducedMotion } from '@vueuse/core'
-import { PRICING_PLANS, type PricingPlan } from '~/data/pricing'
+import { PRICING_PLANS } from '~/data/pricing'
 import { ensureGsap } from '~/utils/gsapSetup'
 
 const BILLING_OPTIONS = [
@@ -14,7 +14,6 @@ const PILL_TIMING = {
 }
 
 const { gsap } = ensureGsap()
-const { appUrl } = useRuntimeConfig().public
 const reduced = usePreferredReducedMotion()
 const { track } = useAnalytics()
 
@@ -26,12 +25,6 @@ let activeTweens: gsap.core.Tween[] = []
 
 const syncEdges = () => {
   edges.value = [animEdges.left, animEdges.right]
-}
-
-const planHref = (plan: PricingPlan) => {
-  if (plan.opens === 'signin') return `${appUrl}/?signin`
-  if (plan.opens === 'upgrade') return `${appUrl}/?upgrade=${billingIdx.value ? 'year' : 'month'}`
-  return appUrl
 }
 
 const pickBilling = (next: number) => {
@@ -101,15 +94,6 @@ onBeforeUnmount(() => {
             <li v-for="feat in plan.features" :key="feat" class="pricing__feature">{{ feat }}</li>
           </ul>
         </div>
-
-        <AppButton
-          class="pricing__action"
-          :kind="plan.pro ? 'primary' : 'secondary'"
-          size="l"
-          :to="planHref(plan)"
-        >
-          {{ plan.action }}
-        </AppButton>
       </li>
     </ul>
 
@@ -317,10 +301,6 @@ onBeforeUnmount(() => {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.pricing__action {
-  align-self: flex-start;
 }
 
 .pricing__fine {

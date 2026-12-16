@@ -1,5 +1,3 @@
-import { isAppUrl } from '~/composables/useStory'
-
 const SOCIAL_PATTERNS: Array<[RegExp, string]> = [
   [/^https:\/\/(www\.)?(x|twitter)\.com\//, 'x'],
   [/^https:\/\/(www\.)?instagram\.com\//, 'instagram'],
@@ -13,25 +11,11 @@ const TRACKED_SELECTORS: Array<[string, string]> = [
   ['.app-footer', 'footer'],
 ]
 
-function parsePricingParams(href: string): Record<string, unknown> {
-  const match = href.match(/[?&]upgrade=(month|year)\b/)
-  if (match) return { plan: 'pro', billing: match[1] }
-  return { plan: /[?&]signin\b/.test(href) ? 'free' : 'guest' }
-}
-
 function classifyLinkEvent(
   href: string,
-  place: string,
-  appUrl: string
+  place: string
 ): { name: string; params: Record<string, unknown> } | null {
   if (!href) return null
-  if (isAppUrl(href, appUrl)) {
-    if (place === 'pricing') return { name: 'choose_plan', params: parsePricingParams(href) }
-    return {
-      name: /[?&]signin\b/.test(href) ? 'sign_in' : 'open_app',
-      params: { place },
-    }
-  }
   if (href.startsWith('mailto:')) {
     return { name: 'contact', params: { place } }
   }
@@ -53,14 +37,13 @@ function detectPlace(el: Element): string {
 
 export default defineNuxtPlugin((nuxtApp) => {
   const { track, reach } = useAnalytics()
-  const { appUrl } = useRuntimeConfig().public
 
   addEventListener(
     'click',
     (ev) => {
       const link = (ev.target as Element | null)?.closest?.('a[href]')
       if (!link) return
-      const event = classifyLinkEvent(link.getAttribute('href') ?? '', detectPlace(link), appUrl)
+      const event = classifyLinkEvent(link.getAttribute('href') ?? '', detectPlace(link))
       if (event) track(event.name, event.params)
     },
     { capture: true, passive: true }

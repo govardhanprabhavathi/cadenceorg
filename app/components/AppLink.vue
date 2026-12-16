@@ -4,7 +4,6 @@ import { usePreferredReducedMotion } from '@vueuse/core'
 import { NuxtLink } from '#components'
 import { ensureGsap } from '~/utils/gsapSetup'
 import { measureCharPositions } from '~/utils/kerning'
-import { isAppHref } from '~/utils/theme'
 import { yieldTurn } from '~/utils/yieldTurn'
 
 const props = withDefaults(
@@ -18,7 +17,6 @@ const props = withDefaults(
   }
 )
 
-const { appUrl } = useRuntimeConfig().public
 const { gsap } = ensureGsap()
 
 const TIMING = {
@@ -179,7 +177,6 @@ onBeforeUnmount(() => {
   <component
     :is="to ? NuxtLink : 'button'"
     :to="to"
-    :target="isAppHref(to, appUrl) ? '_blank' : undefined"
     :type="to ? undefined : 'button'"
     :class="['app-link', `app-link--${motion}`]"
     v-on="listeners"

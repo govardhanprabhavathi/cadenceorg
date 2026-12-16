@@ -281,8 +281,7 @@ onBeforeUnmount(() => {
       <AsyncPricing />
       <AsyncStart />
     </div>
-    <AsyncAppFooter hint />
-    <AppHandoff />
+    <AsyncAppFooter />
   </main>
 </template>
 

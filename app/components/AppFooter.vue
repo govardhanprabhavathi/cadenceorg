@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { LEGAL_DOCS } from '~/data/legal'
 
-defineProps<{
-  hint?: boolean
-}>()
-
 const PRODUCT_LINKS = [
   { label: 'Scenes', to: '/#library' },
   { label: 'Workflow', to: '/#how-it-works' },
@@ -105,7 +101,6 @@ const consent = useConsent()
 
       <div class="app-footer__bottom">
         <span class="app-footer__small">© 2026 cadence</span>
-        <span v-if="hint" class="app-footer__hint">Keep scrolling to launch cadence ↓</span>
         <span class="app-footer__credit">
           developed by
           <NuxtLink class="app-footer__studio" to="/#contact">Cadence Studio</NuxtLink>
@@ -370,21 +365,6 @@ const consent = useConsent()
 .app-footer__credit {
   text-align: right;
   color: var(--inverse-fg);
-}
-
-.app-footer__hint {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: var(--font-size-label);
-  line-height: var(--leading-label);
-  color: var(--inverse-muted);
-  display: none;
-}
-
-@media (width >= 1100px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .app-footer__hint {
-    display: block;
-  }
 }
 
 .app-footer__studio {

@@ -55,8 +55,6 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      appUrl: 'https://app.cadence.io',
-      handoffFrame: '',
       gtag: {
         enabled: false,
         initMode: 'manual',

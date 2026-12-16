@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { CATEGORIES_TIMING, CATEGORY_HOVER_ZOOM, HERO_TIMING, linearBand } from '~/utils/story/timeline'
 
-const { appUrl } = useRuntimeConfig().public
 const fallback = useStoryFallback()
 const root = ref<HTMLElement | null>(null)
 const progress = useStoryProgress()
@@ -42,9 +41,6 @@ useReveal(root, () =>
                 Select a rig. Insert your visuals. Bypass blank keyframe timelines
               </p>
             </div>
-          </div>
-          <div class="library__action" data-reveal="block">
-            <AppButton :to="appUrl">Browse scenes</AppButton>
           </div>
         </div>
       </div>
@@ -149,10 +145,6 @@ useReveal(root, () =>
   .library__text {
     gap: var(--space-28);
   }
-}
-
-.library__action {
-  display: flex;
 }
 
 .library__heading {

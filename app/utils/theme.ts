@@ -47,7 +47,3 @@ export function buildThemeCss(tokens: Record<string, string> = THEME_TOKENS): st
 
 export const THEME_COLORS = THEME_TOKENS
 export const renderThemeTokensCss = buildThemeCss
-
-export function isAppHref(href: string | undefined, appUrl: string): boolean {
-  return !!href && !!appUrl && (href === appUrl || href.startsWith(`${appUrl}/`) || href.startsWith(`${appUrl}?`))
-}

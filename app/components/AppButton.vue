@@ -2,7 +2,6 @@
 import { usePreferredReducedMotion } from '@vueuse/core'
 import { NuxtLink } from '#components'
 import { ensureGsap } from '~/utils/gsapSetup'
-import { isAppHref } from '~/utils/theme'
 
 const props = withDefaults(
   defineProps<{
@@ -19,7 +18,6 @@ const props = withDefaults(
   }
 )
 
-const { appUrl } = useRuntimeConfig().public
 const { gsap } = ensureGsap()
 
 const ANIM = {
@@ -157,7 +155,6 @@ onBeforeUnmount(() => {
   <component
     :is="to ? NuxtLink : 'button'"
     :to="to"
-    :target="isAppHref(to, appUrl) ? '_blank' : undefined"
     :type="to ? undefined : 'button'"
     :class="[
       'app-button',

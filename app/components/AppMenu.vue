@@ -10,7 +10,6 @@ export interface NavLinkItem {
 defineProps<{
   open: boolean
   links: NavLinkItem[]
-  signIn: string
 }>()
 
 const emit = defineEmits<{
@@ -43,8 +42,6 @@ const MENU_TIMING = {
     ease: 'back.out(1.7)',
     from: { yPercent: 135, scaleY: 1.3 },
   },
-  rule: { at: 0.3, duration: 0.6, ease: 'power3.out' },
-  button: { at: 0.34, duration: 0.7, ease: 'power3.out' },
   out: { duration: 0.3, ease: 'power2.out', stagger: 0.008, link: 0.03 },
   lift: { at: 0.02, duration: 0.36, ease: 'back.in(1.4)' },
   shrink: { at: 0.06, duration: 0.38, ease: 'power2.inOut' },
@@ -69,9 +66,6 @@ const queryParts = (root: HTMLElement) => {
         ? Array.from(link.querySelectorAll<HTMLElement>('.app-link__line:first-child .app-link__char'))
         : [link]
     ),
-    rule: root.querySelector<HTMLElement>('.app-menu__rule'),
-    button: Array.from(root.querySelector('.app-menu__sign-in')?.children ?? []) as HTMLElement[],
-    sign: root.querySelector<HTMLElement>('.app-menu__sign-in'),
   }
 }
 
@@ -142,18 +136,14 @@ const onEnter = (el: Element, done: () => void) => {
     const readyParts = queryParts(root)
     const { from, at, link, ...letterEase } = MENU_TIMING.letters
     const { drop, pinch, give } = MENU_TIMING
-    const { at: ruleAt, ...ruleOpts } = MENU_TIMING.rule
-    const { at: btnAt, ...btnOpts } = MENU_TIMING.button
 
     gsap.set(readyParts.links, { autoAlpha: 1 })
-    if (readyParts.sign) gsap.set(readyParts.sign, { clipPath: 'inset(-6px)' })
 
     activeTl = gsap
       .timeline({
         onUpdate: updatePanel,
         onComplete: () => {
           updatePanel()
-          if (readyParts.sign) gsap.set(readyParts.sign, { clearProps: 'clipPath' })
           gsap.set(readyParts.words.flat(), { transformOrigin: '50% 100%' })
           done()
         },
@@ -175,12 +165,6 @@ const onEnter = (el: Element, done: () => void) => {
         at + idx * link
       )
     )
-    if (readyParts.rule) {
-      activeTl.fromTo(readyParts.rule, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, ...ruleOpts }, ruleAt)
-    }
-    if (readyParts.button.length) {
-      activeTl.fromTo(readyParts.button, { yPercent: 110 }, { yPercent: 0, ...btnOpts }, btnAt)
-    }
   })
 }
 
@@ -190,10 +174,9 @@ const onLeave = (el: Element, done: () => void) => {
   activeTl?.kill()
   if (reduced.value === 'reduce') return done()
 
-  const { panel, bar, scrim, words, rule, button, sign } = queryParts(root)
+  const { panel, bar, scrim, words } = queryParts(root)
   const updatePanel = createPanelUpdater(panel, bar)
   gsap.set(scrim, { pointerEvents: 'none' })
-  if (sign) gsap.set(sign, { clipPath: 'inset(-6px)' })
 
   const { duration, ease, stagger, link } = MENU_TIMING.out
   const { lift, shrink, pinch, give, unscrim } = MENU_TIMING
@@ -213,8 +196,6 @@ const onLeave = (el: Element, done: () => void) => {
       idx * link
     )
   )
-  if (rule) activeTl.to(rule, { scaleX: 0, transformOrigin: '100% 50%', duration, ease }, 0)
-  if (button.length) activeTl.to(button, { yPercent: 110, duration, ease }, 0)
 
   activeTl
     .to(morphState, { top: 0, duration: lift.duration, ease: lift.ease }, lift.at)
@@ -248,8 +229,6 @@ onBeforeUnmount(() => {
             <AppLink :to="item.to" class="app-menu__link" @click="emit('close')">{{ item.label }}</AppLink>
           </li>
         </ul>
-        <hr class="app-menu__rule">
-        <AppButton kind="secondary" size="l" :to="signIn" class="app-menu__sign-in">Sign in</AppButton>
       </nav>
     </div>
   </Transition>
@@ -314,31 +293,6 @@ onBeforeUnmount(() => {
 @media (width <= 640px) {
   .app-menu__link {
     font-size: var(--font-size-mobile-h2);
-  }
-}
-
-.app-menu__rule {
-  background-color: var(--hairline);
-  border: 0;
-  align-self: stretch;
-  height: 1px;
-  margin: 0;
-  display: none;
-}
-
-@media (width <= 640px) and (aspect-ratio <= 1) {
-  .app-menu__rule {
-    display: block;
-  }
-}
-
-.app-menu__sign-in {
-  display: none;
-}
-
-@media (width <= 640px) and (aspect-ratio <= 1) {
-  .app-menu__sign-in {
-    display: inline-flex;
   }
 }
 </style>

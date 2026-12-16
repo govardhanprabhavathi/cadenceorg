@@ -11,8 +11,6 @@ import {
 import { ensureGsap } from '~/utils/gsapSetup'
 import { storyScrollBounds } from '~/utils/story/timeline'
 
-const { appUrl } = useRuntimeConfig().public
-const signInHref = `${appUrl}/?signin`
 const links = [
   { label: 'Scenes', to: '/#library' },
   { label: 'Workflow', to: '/#how-it-works' },
@@ -107,7 +105,7 @@ const applySlideClip = (el: HTMLElement, pct: number) => {
 const playIntro = (headerEl: HTMLElement) => {
   if (reduced.value === 'reduce') return
   coming.value = true
-  const linkGroups = [...headerEl.querySelectorAll<HTMLElement>('.app-nav__link, .app-nav__sign-in')]
+  const linkGroups = [...headerEl.querySelectorAll<HTMLElement>('.app-nav__link')]
     .filter(isVisible)
     .map((el) =>
       el.querySelector('.app-link__words.is-set')
@@ -115,7 +113,7 @@ const playIntro = (headerEl: HTMLElement) => {
         : [el]
     )
   const wordmarkEl = [...headerEl.querySelectorAll<HTMLElement>('.app-nav__logo .logo-wordmark')].find(isVisible)
-  const rightEls = [...headerEl.querySelectorAll<HTMLElement>('.app-nav__right .app-button, .app-nav__menu-button')].filter(isVisible)
+  const rightEls = [...headerEl.querySelectorAll<HTMLElement>('.app-nav__menu-button')].filter(isVisible)
   const clipTargets = [...(wordmarkEl ? [wordmarkEl] : []), ...rightEls]
   const clipState = clipTargets.map((el) => ({ p: el === wordmarkEl ? 135 : 110 }))
   const syncClips = () => clipTargets.forEach((el, idx) => applySlideClip(el, clipState[idx]!.p))
@@ -176,8 +174,6 @@ onKeyStroke('Escape', () => {
       </nav>
 
       <div class="app-nav__right">
-        <AppLink :to="signInHref" class="app-nav__sign-in">Sign in</AppLink>
-        <AppButton :to="appUrl">Launch app</AppButton>
         <AppMenuButton
           ref="menuButton"
           :open="open"
@@ -188,7 +184,7 @@ onKeyStroke('Escape', () => {
       </div>
     </div>
 
-    <AppMenu :open="open" :links="links" :sign-in="signInHref" @close="open = false" />
+    <AppMenu :open="open" :links="links" @close="open = false" />
   </header>
 </template>
 
@@ -222,7 +218,7 @@ onKeyStroke('Escape', () => {
   z-index: 1;
   height: var(--size-nav);
   padding-left: var(--space-22);
-  padding-right: var(--space-8);
+  padding-right: var(--space-22);
   border-radius: var(--radius-pill);
   transform: translateY(calc(-100% - var(--nav-top)));
   background-color: var(--glass);
@@ -235,6 +231,12 @@ onKeyStroke('Escape', () => {
   display: flex;
   position: relative;
   overflow: clip;
+}
+
+@media (width <= 1024px) {
+  .app-nav__bar {
+    padding-right: var(--space-8);
+  }
 }
 
 @media (width <= 640px) and (aspect-ratio <= 1) {
@@ -298,19 +300,12 @@ onKeyStroke('Escape', () => {
   }
 }
 
-.app-nav__link,
-.app-nav__sign-in {
+.app-nav__link {
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: var(--font-size-label);
   line-height: var(--leading-label);
   color: var(--fg);
-}
-
-@media (width <= 640px) and (aspect-ratio <= 1) {
-  .app-nav__sign-in {
-    display: none;
-  }
 }
 
 .app-nav__menu-button {

@@ -1,5 +1,4 @@
 import { usePreferredReducedMotion } from '@vueuse/core'
-import { isAppHref as matchesAppBase } from '~/utils/theme'
 
 export type StorySceneStatus = 'waiting' | 'on' | 'failed'
 
@@ -36,12 +35,8 @@ export const useHeroIn = () => useState<boolean>('hero-in', () => false)
 
 export function useStoryFallback() {
   const scene = useStoryScene()
-  const config = useRuntimeConfig()
   const reduced = usePreferredReducedMotion()
-  return computed(() => {
-    const _ = config.public.appUrl
-    return reduced.value === 'reduce' && scene.value === 'failed'
-  })
+  return computed(() => reduced.value === 'reduce' && scene.value === 'failed')
 }
 
 let pendingHash: string | null = null
@@ -54,8 +49,4 @@ export function consumePendingHash(): string | null {
   const value = pendingHash
   pendingHash = null
   return value
-}
-
-export function isAppUrl(href: string, appUrl: string): boolean {
-  return matchesAppBase(href, appUrl)
 }
